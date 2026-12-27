@@ -1,0 +1,39 @@
+# Once a day, or by hand right after a release, points the formula at the latest
+# app2it release and installs it before committing the change.
+name: update
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v2.6.5
+      - run: scripts/update.sh
+      - name: Install and test the formula
+        run: |
+          brew tap app2it/tap "$GITHUB_WORKSPACE"
+          cp Formula/app2it.rb "$(brew --repository app2it/tap)/Formula/app2it.rb"
+          brew install app2it/tap/app2it
+          brew test app2it/tap/app2it
+      - name: Commit a new version
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "app2it $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/app2it.rb)"
+          git push
