@@ -28,7 +28,10 @@ sha() {
   echo "$s" | grep -Eq '^[0-9a-f]{64}$' || { echo "no checksum for $1" >&2; exit 1; }
   echo "$s"
 }
-da=$(sha darwin-arm64); dx=$(sha darwin-amd64); la=$(sha linux-arm64); lx=$(sha linux-amd64)
+da=$(sha darwin-arm64)
+dx=$(sha darwin-amd64)
+la=$(sha linux-arm64)
+lx=$(sha linux-amd64)
 base="$releases/download/$version"
 
 cat >Formula/app2it.rb <<RUBY
