@@ -16,7 +16,8 @@ concurrency: update
 
 jobs:
   update:
-    runs-on: macos-15
+    # Linux, because GitHub's macOS runners can be unavailable for hours.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,6 +27,7 @@ jobs:
       - run: scripts/update.sh
       - name: Install and test the formula
         run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           brew tap app2it/tap "$GITHUB_WORKSPACE"
           cp Formula/app2it.rb "$(brew --repository app2it/tap)/Formula/app2it.rb"
           brew install app2it/tap/app2it
