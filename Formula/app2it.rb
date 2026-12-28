@@ -2,28 +2,28 @@
 class App2it < Formula
   desc "Deploy internal tools to your organization's app2it platform"
   homepage "https://app2it.com"
-  version "0.1.0"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/app2it/app2it/releases/download/v0.1.0/app2it-darwin-arm64"
-      sha256 "f8fa2d377576474cfba1c2ac8c093b154518988386ea398014d6c0473cc75baf"
+      url "https://github.com/app2it/app2it/releases/download/v0.2.0/app2it-darwin-arm64"
+      sha256 "56a2379f8a7d28b2336aae66cb83200edd437ed8ab18900fc150e8d36eb31c46"
     end
     on_intel do
-      url "https://github.com/app2it/app2it/releases/download/v0.1.0/app2it-darwin-amd64"
-      sha256 "0bb45e3e85b6d1711ca081bafca924ee68c4feb61ea61ae9e54cfde60b017abb"
+      url "https://github.com/app2it/app2it/releases/download/v0.2.0/app2it-darwin-amd64"
+      sha256 "ea0300e1ccf7df9edd8da0a818434da91d59bb01b75faad137758ef8bfdd67d4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/app2it/app2it/releases/download/v0.1.0/app2it-linux-arm64"
-      sha256 "8b6456da119efa70667ef53bea656de10457355d46e58563d60df54d35bc2849"
+      url "https://github.com/app2it/app2it/releases/download/v0.2.0/app2it-linux-arm64"
+      sha256 "b9ed3afe2d6a3bbe2acdef6a6c1d4c51391e36f5c5f979e718f12820c685c13e"
     end
     on_intel do
-      url "https://github.com/app2it/app2it/releases/download/v0.1.0/app2it-linux-amd64"
-      sha256 "fdc2921dca347fe000c38da4f9d169472ad09e823e244938b592dc3377380cf0"
+      url "https://github.com/app2it/app2it/releases/download/v0.2.0/app2it-linux-amd64"
+      sha256 "78707b463a75ba590cdfce03437e553f5878ad5ff0834a04bdf653cbab221de0"
     end
   end
 
